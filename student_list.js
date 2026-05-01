@@ -33,7 +33,7 @@ app.patch('/students/:id', (req, res) => {
      const id = parseInt(req.params.id);
      const update_student = students.find(t => t.id === id);
      if(!update_student) 
-        return res.status(400).json({error: "Student not found"}) 
+        return res.status(404).json({error: "Student not found"}) 
     Object.assign(update_student, req.body);
     res.status(200).json(update_student);
 });
@@ -44,11 +44,11 @@ app.delete('/students/:id', (req, res) => {
 
     students = students.filter(t =>t.id !=id);
     if (students.length === totalStudents) {
-        return res.status(400).json({Info: "Student information not found"})
+        return res.status(404).json({Info: "Student information not found"})
     };
     
 
-    res.status(204).json({message: "Student information deleted successfully"})
+    res.status(200).json({message: "Student information deleted successfully"})
 })
 
 
